@@ -1,0 +1,11 @@
+service vendor.viettel_volte /vendor/bin/viettel_volte_pdc
+    class main
+    user radio
+    group radio
+    oneshot
+
+on property:init.svc.vendor.viettel_volte=stopped
+    restart vendor.imsqmidaemon
+    restart vendor.imsdatadaemon
+    restart vendor.qcrild
+    restart vendor.qcrild2

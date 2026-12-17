@@ -1,0 +1,16 @@
+.DS_Store
+*.o
+*.tmp
+*.log
+*.7z
+*.img
+*.mbn
+*.so
+__pycache__/
+KEY2LE_ACT575*/
+LOS22*.zip
+MindTheGapps*.zip
+lineage-*.zip
+img/
+extracted/
+scratch/
