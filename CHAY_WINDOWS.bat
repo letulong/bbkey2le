@@ -75,30 +75,30 @@ goto MENU
 adb wait-for-device
 adb push "tools\volte-pdc\bin\viettel_volte_pdc" /data/local/tmp/viettel_volte_pdc
 adb push "tools\volte-pdc\vendor\viettel_volte.rc" /data/local/tmp/viettel_volte.rc
-adb shell su -c "mount -o rw,remount /vendor"
-adb shell su -c "cp /data/local/tmp/viettel_volte_pdc /vendor/bin/viettel_volte_pdc && chown root:shell /vendor/bin/viettel_volte_pdc && chmod 0755 /vendor/bin/viettel_volte_pdc && chcon u:object_r:qrtr_exec:s0 /vendor/bin/viettel_volte_pdc"
-adb shell su -c "cp /data/local/tmp/viettel_volte.rc /vendor/etc/init/viettel_volte.rc && chown root:root /vendor/etc/init/viettel_volte.rc && chmod 0644 /vendor/etc/init/viettel_volte.rc && chcon u:object_r:vendor_configs_file:s0 /vendor/etc/init/viettel_volte.rc"
-adb shell su -c "grep -q viettel_volte_pdc /vendor/etc/selinux/vendor_file_contexts || echo /(vendor^|system/vendor)/bin/viettel_volte_pdc u:object_r:qrtr_exec:s0 >> /vendor/etc/selinux/vendor_file_contexts"
-adb shell su -c "chcon u:object_r:vendor_configs_file:s0 /vendor/etc/selinux/vendor_file_contexts && rm -f /data/local/tmp/viettel_volte_pdc /data/local/tmp/viettel_volte.rc && sync && mount -o ro,remount /vendor"
+adb shell "su -c 'mount -o rw,remount /vendor'"
+adb shell "su -c 'cp /data/local/tmp/viettel_volte_pdc /vendor/bin/viettel_volte_pdc && chown root:shell /vendor/bin/viettel_volte_pdc && chmod 0755 /vendor/bin/viettel_volte_pdc && chcon u:object_r:qrtr_exec:s0 /vendor/bin/viettel_volte_pdc'"
+adb shell "su -c 'cp /data/local/tmp/viettel_volte.rc /vendor/etc/init/viettel_volte.rc && chown root:root /vendor/etc/init/viettel_volte.rc && chmod 0644 /vendor/etc/init/viettel_volte.rc && chcon u:object_r:vendor_configs_file:s0 /vendor/etc/init/viettel_volte.rc'"
+adb shell "su -c 'grep -q viettel_volte_pdc /vendor/etc/selinux/vendor_file_contexts || printf /\\050vendor\\174system/vendor\\051/bin/viettel_volte_pdc\\tu:object_r:qrtr_exec:s0\\n >> /vendor/etc/selinux/vendor_file_contexts'"
+adb shell "su -c 'chcon u:object_r:vendor_configs_file:s0 /vendor/etc/selinux/vendor_file_contexts && rm -f /data/local/tmp/viettel_volte_pdc /data/local/tmp/viettel_volte.rc && sync && mount -o ro,remount /vendor'"
 echo Xong Fix VoLTE Viettel! Hay chon muc 5 de khoi dong lai may.
 pause
 goto MENU
 
 :OPT
 adb wait-for-device
-adb shell su -c "mount -o rw,remount /vendor"
+adb shell "su -c 'mount -o rw,remount /vendor'"
 for %%k in (stmpe.kl stmpe_azerty.kl stmpe_qwertz.kl) do (
     adb shell su -c "if [ -f /vendor/usr/keylayout/%%k ]; then sed -i -E 's/^key 57[[:space:]]+SPACE.*$/key 57    SPACE             WAKE/' /vendor/usr/keylayout/%%k && chmod 644 /vendor/usr/keylayout/%%k && chown root:root /vendor/usr/keylayout/%%k && chcon u:object_r:vendor_keylayout_file:s0 /vendor/usr/keylayout/%%k; fi"
 )
-adb shell su -c "sync && mount -o ro,remount /vendor"
-adb shell su -c "settings put global device_idle_constants light_after_inactive_to=180000,inactive_to=600000,sensing_to=0,locating_to=0,motion_inactive_to=60000,idle_after_inactive_to=600000,idle_to=3600000,idle_factor=2.0,max_idle_to=21600000"
-adb shell su -c "dumpsys deviceidle whitelist +com.android.dialer && dumpsys deviceidle whitelist +com.android.messaging"
-adb shell su -c "if pm list packages | grep -qx package:com.zing.zalo; then dumpsys deviceidle whitelist +com.zing.zalo && am set-standby-bucket com.zing.zalo active; fi"
-adb shell su -c "if pm list packages | grep -qx package:com.blackberry.keyboard; then am set-standby-bucket com.blackberry.keyboard active; fi"
-adb shell su -c "cmd appops set com.android.dialer USE_FULL_SCREEN_INTENT allow || true"
-adb shell su -c "settings put secure wake_gesture_enabled 0 && settings put secure double_tap_to_wake 0 && settings put system keyboard_pin_input 1 && settings put system keyboard_vibration_enabled 0 && settings put system keyboard_backlight_timeout 2000 && settings put system keyboard_adaptive_brightness 1 && settings put system keyboard_backlight_high_brightness_off 1 && settings put system keyboard_backlight_only_when_pressed 1 && sm fstrim"
-adb shell su -c "mount -o rw,remount / && if [ -f /system/system_ext/priv-app/Updater/Updater.apk ]; then mv /system/system_ext/priv-app/Updater/Updater.apk /system/system_ext/priv-app/Updater/Updater.apk.disabled; fi && (grep -q '^lineage.updater.uri=' /system/build.prop || echo 'lineage.updater.uri=http://127.0.0.1:1/' >> /system/build.prop) && chmod 0600 /system/build.prop && chcon u:object_r:system_file:s0 /system/build.prop && sync && mount -o ro,remount /"
-adb shell su -c "pm disable com.google.android.gms/.update.SystemUpdateActivity >/dev/null 2>&1 || true"
+adb shell "su -c 'sync && mount -o ro,remount /vendor'"
+adb shell "su -c 'settings put global device_idle_constants light_after_inactive_to=180000,inactive_to=600000,sensing_to=0,locating_to=0,motion_inactive_to=60000,idle_after_inactive_to=600000,idle_to=3600000,idle_factor=2.0,max_idle_to=21600000'"
+adb shell "su -c 'dumpsys deviceidle whitelist +com.android.dialer && dumpsys deviceidle whitelist +com.android.messaging'"
+adb shell "su -c 'if pm list packages | grep -qx package:com.zing.zalo; then dumpsys deviceidle whitelist +com.zing.zalo && am set-standby-bucket com.zing.zalo active; fi'"
+adb shell "su -c 'if pm list packages | grep -qx package:com.blackberry.keyboard; then am set-standby-bucket com.blackberry.keyboard active; fi'"
+adb shell "su -c 'cmd appops set com.android.dialer USE_FULL_SCREEN_INTENT allow || true'"
+adb shell "su -c 'settings put secure wake_gesture_enabled 0 && settings put secure double_tap_to_wake 0 && settings put system keyboard_pin_input 1 && settings put system keyboard_vibration_enabled 0 && settings put system keyboard_backlight_timeout 2000 && settings put system keyboard_adaptive_brightness 1 && settings put system keyboard_backlight_high_brightness_off 1 && settings put system keyboard_backlight_only_when_pressed 1 && sm fstrim'"
+adb shell "su -c 'mount -o rw,remount / && if [ -f /system/system_ext/priv-app/Updater/Updater.apk ]; then mv /system/system_ext/priv-app/Updater/Updater.apk /system/system_ext/priv-app/Updater/Updater.apk.disabled; fi && (grep -q lineage.updater.uri /system/build.prop || printf \\nlineage.updater.uri=http://127.0.0.1:1/\\n >> /system/build.prop) && chmod 0600 /system/build.prop && chcon u:object_r:system_file:s0 /system/build.prop && sync && mount -o ro,remount /'"
+adb shell "su -c 'pm disable com.google.android.gms/.update.SystemUpdateActivity >/dev/null 2>&1 || true'"
 for %%p in (com.google.android.apps.wellbeing com.google.android.feedback com.google.android.marvin.talkback com.google.android.partnersetup com.google.android.projection.gearhead com.android.adservices.api com.android.ondevicepersonalization.services com.android.federatedcompute.services com.android.dreams.basic com.android.dreams.phototable com.android.egg com.android.bookmarkprovider com.android.DeviceAsWebcam com.android.apps.tag com.android.fmradio com.caf.fmradio org.lineageos.jelly org.lineageos.audiofx org.lineageos.backgrounds com.stevesoltys.seedvault org.calyxos.backup.contacts) do (
     adb shell pm disable-user --user 0 %%p >nul 2>nul
 )
@@ -113,7 +113,7 @@ pause
 goto MENU
 
 :VERIFY
-adb shell su -c "dumpsys telephony.registry | grep -iE 'IMS_REGISTRATION_STATE|isVolteEnabled|mOperatorAlphaLong' && grep -n 'key 57' /vendor/usr/keylayout/stmpe.kl && ls -la /vendor/bin/viettel_volte_pdc"
+adb shell "su -c 'dumpsys telephony.registry | grep -iE IMS_REGISTRATION_STATE\|isVolteEnabled\|mOperatorAlphaLong && grep -n SPACE /vendor/usr/keylayout/stmpe.kl && ls -la /vendor/bin/viettel_volte_pdc'"
 pause
 goto MENU
 

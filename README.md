@@ -165,3 +165,12 @@ bbkey2le/
 2. **Không khóa lại Bootloader (`lock bootloader`)** khi đang chạy LineageOS hoặc APatch.
 3. **Dùng Hub USB-A (USB 2.0) khi chạy Fastboot trên MacBook** để tránh lỗi treo cổng USB-C.
 4. **Đặt SIM Viettel ở khe SIM 1** để dịch vụ `viettel_volte_pdc` tự nhận chuẩn `subscription_id = 0`.
+
+---
+
+## Giấy phép, Bản quyền & Bảo mật
+
+- **Mã nguồn C, script & tài liệu tự viết:** Phát hành theo giấy phép **MIT** — xem chi tiết tại [LICENSE](LICENSE).
+- **Thành phần bên thứ ba đi kèm** (`kibo` GPL-2.0, `adb/fastboot` Apache 2.0, `APatch` GPL-3.0, các module Play Integrity và công cụ gốc của BlackBerry): Giữ nguyên bản quyền của tác giả gốc — xem bảng ghi công đầy đủ tại [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+- **Kiểm tra an toàn & thu hồi Root sau cài đặt:** Đọc hướng dẫn tự biên dịch mã nguồn và nguyên tắc bảo mật tại [SECURITY.md](SECURITY.md).
+
