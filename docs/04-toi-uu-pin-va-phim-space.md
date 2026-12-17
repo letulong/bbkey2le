@@ -64,7 +64,7 @@ Hãy thực hiện 2 thao tác chốt hạ dưới đây:
    - **macOS (`CHAY_MAC_OS.command`):** Gõ số **`8`** -> nhấn `Enter` (`Tat Che do nha phat trien + khoa muot 0.25x + tat USB Debug`).
    - **Windows (`CHAY_WINDOWS.bat`):** Gõ số **`7`** -> nhấn `Enter`.
    - Khi màn hình hỏi `Ban co muon tat luon Go loi USB (adb_enabled=0) de rut cap luon khong? (y/N):` -> gõ **`y`** rồi nhấn **`Enter`**.
-   - *(Vì sao nên chạy mục này thay vì tự tắt trên điện thoại? Nếu tự gạt tắt Chế độ nhà phát triển trong Cài đặt, Android 15 sẽ ép tốc độ hiệu ứng về chậm `1.0x`. Script này tắt Chế độ nhà phát triển trước rồi khóa lại `0.25x` ngay sau đó để máy luôn mượt, đồng thời xóa dãy chữ mã Build dưới đáy bảng Cài đặt nhanh và giúp qua mặt các app ngân hàng kiểm tra Gỡ lỗi USB).*
+   - *(Vì sao nên chạy mục này thay vì tự tắt trên điện thoại? Nếu tự gạt tắt Chế độ nhà phát triển trong Cài đặt, Android 15 sẽ ép tốc độ hiệu ứng về chậm `1.0x`. Script này tắt Chế độ nhà phát triển trước rồi khóa lại `0.25x` ngay sau đó để máy luôn mượt, đồng thời xóa dãy chữ mã Build dưới đáy bảng Cài đặt nhanh và tắt Gỡ lỗi USB để tăng an toàn khi sử dụng hàng ngày).*
 2. **Trên điện thoại — Thu hồi quyền Root của `Shell` (tăng bảo mật):**
    - Mở app **APatch** -> tab **SuperUser** -> tìm **`Shell` (`com.android.shell`)** -> gạt công tắc sang **Tắt**.
    - Xong! Giờ bạn có thể rút cáp USB ra và sử dụng máy bình thường.

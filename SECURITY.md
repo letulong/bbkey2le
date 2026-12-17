@@ -21,7 +21,7 @@ Tài liệu này giúp người dùng tự kiểm chứng độ sạch của cô
 2. **Tắt Chế độ nhà phát triển và Gỡ lỗi USB trước khi rút cáp:**
    - Chọn mục **`[8]`** (macOS) hoặc **`[7]`** (Windows) trong Menu để tắt `development_settings_enabled` và `adb_enabled`, tránh nguy cơ bị truy cập ADB khi cắm sạc nơi công cộng.
 3. **Đặt `SuperKey` mạnh và riêng biệt trong APatch:**
-   - Không dùng mật khẩu ngân hàng hoặc mật khẩu tài khoản chính làm SuperKey.
+   - Không dùng mật khẩu các tài khoản cá nhân quan trọng làm SuperKey.
 4. **Không khóa lại Bootloader (`lock bootloader`):**
    - Khóa Bootloader trên bản ROM LineageOS 22.2 hoặc kernel đã vá APatch sẽ làm hỏng khả năng khởi động máy (soft-brick).
 
@@ -30,6 +30,8 @@ Tài liệu này giúp người dùng tự kiểm chứng độ sạch của cô
 ## 3. Miễn trừ trách nhiệm (Disclaimer)
 
 Mọi công cụ và hướng dẫn trong kho lưu trữ này được chia sẻ cho cộng đồng theo nguyên trạng (**AS IS**, xem thêm điều khoản tại [LICENSE](LICENSE)). Người thực hiện tự chịu trách nhiệm sao lưu dữ liệu cá nhân trước khi mở khóa Bootloader hoặc nạp lại phân vùng hệ thống.
+
+Các module Play Integrity đi kèm (`NeoZygisk`, `TEESimulator`, `Integrity Box`) chỉ mang tính hỗ trợ khả năng tương thích hệ thống; **dự án chưa kiểm thử thực tế và không cam kết khả năng hoạt động đối với các ứng dụng ngân hàng, ví điện tử hay VNeID**.
 
 ---
 

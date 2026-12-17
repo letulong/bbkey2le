@@ -1,8 +1,10 @@
-# Bước 2: Root Kernel bằng APatch & Cài Play Integrity (dùng App Ngân hàng)
+# Bước 2: Root Kernel bằng APatch & Hỗ trợ Play Integrity
 
-Ở cuối Bước 1, công cụ đã cài sẵn app **APatch** trên điện thoại và chép sẵn 3 file module vào thư mục `Download/bbkey2le_modules/`. Ở Bước 2 này, chúng ta dùng **APatch** (giải pháp root ở tầng nhân Kernel, sạch và khó bị app ngân hàng phát hiện hơn cách cũ) để vừa kích hoạt quyền hệ thống cho Bước 3 (Fix VoLTE Viettel) & Bước 4 (Tối ưu), vừa vượt qua kiểm tra **Play Integrity**.
+Ở cuối Bước 1, công cụ đã cài sẵn app **APatch** trên điện thoại và chép sẵn 3 file module vào thư mục `Download/bbkey2le_modules/`. Ở Bước 2 này, chúng ta cài **APatch** (root tầng nhân Kernel) chủ yếu để **cấp quyền hệ thống cho Bước 3 (Fix VoLTE Viettel) và Bước 4 (Space Wake / Tối ưu)**, đồng thời nạp kèm 3 module hỗ trợ **Play Integrity**.
 
-> **Mục tiêu của Bước 2:** Vá và nạp xong `apatch_boot.img`, đặt xong mật khẩu SuperKey, cấp quyền Root cho `Shell`, và nạp đủ 3 module Play Integrity.
+> **Miễn trừ trách nhiệm (Disclaimer):** Bộ 3 module Play Integrity đi kèm chỉ nhằm **hỗ trợ khả năng** vượt các bước kiểm tra môi trường/chứng thực cơ bản trên Android. **Tác giả chưa kiểm thử thực tế đối với các ứng dụng ngân hàng hay VNeID**, nên không cam kết chắc chắn các ứng dụng yêu cầu bảo mật khắt khe sẽ hoạt động. Nếu máy của bạn phục vụ giao dịch tài chính quan trọng, hãy cân nhắc sử dụng thiết bị khác nguyên bản.
+
+> **Mục tiêu của Bước 2:** Vá và nạp xong `apatch_boot.img`, đặt xong mật khẩu SuperKey, cấp quyền Root cho `Shell`, và nạp thêm 3 module Play Integrity (tùy chọn).
 
 ---
 
@@ -91,7 +93,7 @@ Vẫn ở bên trong ứng dụng **APatch** trên điện thoại:
 ## Lỗi hay gặp ở Bước 2 & Cách xử lý
 
 - **App APatch bấm mở ra vẫn báo "Not Installed" dù đã flash `apatch_boot.img`:** Kiểm tra xem bạn đã bấm biểu tượng **chìa khóa** ở góc trên và nhập lại đúng **SuperKey** chưa. Nếu quên SuperKey hoặc vá nhầm `boot.img` khác phiên bản ROM, hãy đưa máy về Fastboot và flash lại `boot.img` gốc rồi làm lại Phần A.
-- **Cài xong 3 module rồi nhưng app Ngân hàng vẫn báo phát hiện Root:** Mở app APatch -> vào tab **SuperUser**, kiểm tra mục **"Exclude modifications" (Loại trừ sửa đổi / Ẩn root)** cho ứng dụng Ngân hàng đó; đồng thời đảm bảo ở Bước 4 bạn đã tắt Gỡ lỗi USB và tắt Chế độ nhà phát triển (nhiều app ngân hàng tại Việt Nam kiểm tra cả công tắc *Tùy chọn nhà phát triển* và *Gỡ lỗi USB*).
+- **Cài xong 3 module rồi nhưng một số ứng dụng có kiểm tra bảo mật cao vẫn báo phát hiện Root / Bootloader:** Mở app APatch -> vào tab **SuperUser**, bật **"Exclude modifications" (Loại trừ sửa đổi / Ẩn root)** cho ứng dụng đó; đồng thời đảm bảo ở Bước 4 bạn đã tắt Gỡ lỗi USB và tắt Chế độ nhà phát triển. Tuy nhiên như đã lưu ý ở đầu bài, các module chỉ có tính chất hỗ trợ (chưa test thực tế trên app ngân hàng / VNeID), tùy ứng dụng và thời điểm cập nhật mà có thể qua được hoặc vẫn bị chặn.
 
 ---
 

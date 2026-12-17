@@ -128,4 +128,4 @@ Bootloader của BlackBerry KEY2 LE mặc định bị hãng khóa bằng cơ ch
 
 ---
 
-**Bước tiếp theo ->** [Bước 2: Root Kernel bằng APatch & Cài Play Integrity (dùng App Ngân hàng)](02-root-apatch-play-integrity.md)
+**Bước tiếp theo ->** [Bước 2: Root Kernel bằng APatch & Hỗ trợ Play Integrity](02-root-apatch-play-integrity.md)

@@ -1,4 +1,4 @@
-# Đưa BlackBerry KEY2 LE lên Android 15 mượt như máy mới, gọi VoLTE Viettel ổn định và dùng được App Ngân hàng
+# Đưa BlackBerry KEY2 LE lên Android 15 mượt như máy mới, gọi VoLTE Viettel ổn định & tối ưu chuẩn máy gốc
 
 **Trọn bộ công cụ 1 chạm + mã nguồn C + hướng dẫn cầm tay chỉ việc bằng tiếng Việt cho người không rành kỹ thuật (`BBE100-4 / luna`). Giữ nguyên 100% giao diện gốc LineageOS 22.2 siêu nhẹ, không cài theme độ chế gây hao pin.**
 
@@ -8,12 +8,12 @@
 
 ## Vì sao nên nâng cấp KEY2 LE ngay lúc này?
 
-BlackBerry KEY2 LE là một trong những chiếc máy bàn phím vật lý cuối cùng còn cầm vừa tay, nhưng phần mềm gốc **Android 8.1** đã dừng cập nhật từ nhiều năm trước. Hàng loạt ứng dụng thiết yếu tại Việt Nam (Ngân hàng, VNeID, Ví điện tử, trình duyệt, mạng xã hội) dần ngừng hỗ trợ Android 8.1 hoặc chạy chậm do hệ thống cũ.
+BlackBerry KEY2 LE là một trong những chiếc máy bàn phím vật lý cuối cùng còn cầm vừa tay, nhưng phần mềm gốc **Android 8.1** đã dừng cập nhật từ nhiều năm trước. Nhiều ứng dụng hiện đại dần ngừng hỗ trợ Android 8.1 hoặc hoạt động nặng nề trên nền hệ thống cũ.
 
 Trong khi đó, nhiều anh em thử tự lên ROM Android 15 lại bỏ cuộc giữa chừng vì gặp 4 rào cản lớn:
 1. Tới bước Fastboot trên MacBook thì đứng im `< waiting for any device >` không biết sửa.
 2. Lên được Android 15 rồi thì **SIM Viettel mất VoLTE**, cột sóng 4G vẫn hiện nhưng bấm gọi không được hoặc tút rồi ngắt (nhất là tại các khu vực nhà mạng đã tắt sóng 2G/3G).
-3. Mở app ngân hàng bị chặn do cảnh báo thiết bị đã mở khóa Bootloader / chưa đạt Play Integrity.
+3. Cần quyền hệ thống (Root) để cài các bản vá phần cứng và muốn có sẵn nền tảng **Play Integrity** nhằm tăng khả năng tương thích với các ứng dụng có kiểm tra thiết bị *(tuy nhiên tác giả chưa kiểm thử thực tế với các app ngân hàng hay VNeID)*.
 4. Bấm phím **Space** trên bàn phím cứng không tự bật sáng màn hình khi không chạm đúng vân tay.
 
 **Kho lưu trữ `bbkey2le` này gom toàn bộ giải pháp đã kiểm chứng thực tế vào một chỗ**, biến quy trình hàng chục câu lệnh phức tạp thành **Menu chọn số 1–8** để người dùng phổ thông cũng tự làm được an toàn tại nhà.
@@ -24,9 +24,9 @@ Trong khi đó, nhiều anh em thử tự lên ROM Android 15 lại bỏ cuộc 
 
 | Vấn đề thường gặp | Khi còn ở Android 8.1 gốc hoặc tự up ROM lẻ | Sau khi hoàn tất trọn bộ `bbkey2le` |
 |---|---|---|
-| **Hệ điều hành & App** | Android 8.1 cũ, nhiều app ngân hàng/dịch vụ công sắp hoặc đã ngừng hỗ trợ. | **Android 15 (LineageOS 22.2)** giao diện gốc sạch sẽ, nhẹ RAM, tương thích app mới. |
+| **Hệ điều hành & App** | Android 8.1 cũ, nhiều ứng dụng đời mới sắp hoặc đã ngừng hỗ trợ. | **Android 15 (LineageOS 22.2)** giao diện gốc sạch sẽ, nhẹ RAM, tương thích nền tảng app mới. |
 | **Gọi thoại SIM Viettel** | Lên ROM cook dễ rơi về profile modem `ROW`, không đăng ký được IMS/VoLTE. | **Tự kích hoạt VoLTE Viettel (profile `CMCC_HK`)** ngay khi khởi động, gọi bình thường kể cả khi tắt 4G Data. |
-| **App Ngân hàng / VNeID** | Bị chặn nếu dùng root kiểu cũ hoặc thiếu giả lập chứng thực thiết bị. | Root sạch mức Kernel bằng **APatch** kèm bộ 3 module **NeoZygisk + TEESimulator + Integrity Box**. |
+| **Root & Play Integrity (Tùy chọn)** | Cần quyền Root để sửa hệ thống nhưng dễ bị phát hiện nếu dùng cách cũ. | Root sạch mức Kernel bằng **APatch** kèm bộ 3 module **NeoZygisk + TEESimulator + Integrity Box** hỗ trợ Play Integrity *(chỉ mang tính khả năng hỗ trợ, chưa test app ngân hàng / VNeID)*. |
 | **Bàn phím vật lý KEY2 LE** | Lên Android 15 mất phím tiếng Việt gốc của BB, bấm Space không sáng màn hình. | Có sẵn **BlackBerry Keyboard gốc**, bật **nhấn Space là sáng màn**, tắt rung phím, mở khóa bằng PIN cứng. |
 | **Pin & Độ ổn định nền** | Dính app thừa, dịch vụ thu thập dữ liệu, hoặc bấm nhầm OTA làm mất bản vá. | Tắt an toàn hơn 20 gói thừa/telemetry, cấu hình **Doze cân bằng 10 phút**, **chặn OTA** bảo vệ bản vá `/vendor`. |
 
@@ -51,10 +51,10 @@ Trong khi đó, nhiều anh em thử tự lên ROM Android 15 lại bỏ cuộc 
 - **Lợi ích:** Bấm phím Space bằng bất kỳ ngón nào cũng bật sáng màn hình (vẫn giữ chống cấn túi quần qua cảm biến tiệm cận), tránh trễ chuông báo cuộc gọi đến do Doze quá gắt, và không tắt nhầm `com.android.nfc` (vốn dễ gây lỗi tiến trình `persistent` tự khởi động lại làm hao pin nền trên ROM này).
 - **Kết quả:** Cảm giác bấm phím cứng quen thuộc như máy gốc, pin chờ qua đêm ổn định, thao tác mượt mà khi khóa hiệu ứng ở mức `0.25x` ngay cả sau khi ẩn Chế độ nhà phát triển.
 
-### 4. Root APatch chuẩn Kernel & Bộ 3 Module Play Integrity
+### 4. Root APatch chuẩn Kernel & Bộ 3 Module hỗ trợ Play Integrity
 - **Cơ chế:** Đóng gói sẵn `APatch_11307.apk` cùng `NeoZygisk-v2.4-289-release.zip`, `TEESimulator-RS-v6.0.1-282-Release.zip`, và `v53-Integrity-Box-14-12-2026.zip` trong thư mục `playintegrity/`.
-- **Lợi ích:** Tự động cài app và chép sẵn 3 file module vào `Download/bbkey2le_modules/` trên điện thoại chỉ bằng 1 mục chọn trong Menu.
-- **Kết quả:** Đủ nền tảng vượt kiểm tra Play Integrity để dùng các ứng dụng ngân hàng, ví điện tử và dịch vụ công bình thường.
+- **Lợi ích:** Cung cấp quyền Root sạch để chạy các bước nhúng VoLTE Viettel / Space Wake và chép sẵn 3 file module hỗ trợ Play Integrity vào `Download/bbkey2le_modules/` trên điện thoại chỉ bằng 1 mục chọn trong Menu.
+- **Kết quả & Miễn trừ trách nhiệm (Disclaimer):** Có **khả năng hỗ trợ** thiết bị vượt một số mức kiểm tra Play Integrity cơ bản để dùng app phổ thông. Tuy nhiên, **tác giả chưa kiểm thử thực tế trên các app ngân hàng hoặc VNeID** — khả năng hoạt động phụ thuộc hoàn toàn vào cơ chế kiểm tra riêng và cập nhật bảo mật của từng ứng dụng theo từng thời điểm, không có cam kết chắc chắn chạy được.
 
 ---
 
@@ -106,8 +106,8 @@ Do GitHub giới hạn mỗi file tải lên tối đa 100 MB, repo đã chứa 
 **2. Tại sao cắm MacBook vào Fastboot máy tính cứ đứng im `< waiting for any device >`?**
 Cổng USB-C trên MacBook (nhất là chip Apple Silicon M1/M2/M3/M4) thường lỗi bắt tay USB 3.0 với chế độ Bootloader của chip Snapdragon 660 khi dùng trực tiếp dây C-to-C. Cách xử lý rất đơn giản: cắm qua **Hub USB-C sang USB-A (ưu tiên cổng USB 2.0)** rồi dùng dây **USB-A sang USB-C** nối vào điện thoại.
 
-**3. Sau khi cài xong Android 15 và các app ngân hàng, có nên khóa lại Bootloader (`lock bootloader`) cho an toàn không?**
-**TUYỆT ĐỐI KHÔNG.** Khóa lại Bootloader khi máy đang chạy LineageOS hoặc kernel đã vá APatch sẽ khiến điện thoại từ chối khởi động (brick). Việc ẩn trạng thái mở khóa để dùng app ngân hàng đã được xử lý bằng bộ module Play Integrity ở Bước 2.
+**3. Sau khi cài xong Android 15, có nên khóa lại Bootloader (`lock bootloader`) cho an toàn không?**
+**TUYỆT ĐỐI KHÔNG.** Khóa lại Bootloader khi máy đang chạy LineageOS hoặc kernel đã vá APatch sẽ khiến điện thoại từ chối khởi động (brick). Bộ 3 module Play Integrity đi kèm ở Bước 2 chỉ dùng để hỗ trợ giảm nguy cơ bị các app thông thường từ chối vì trạng thái mở khóa *(không cam kết cho app ngân hàng / VNeID vì chưa kiểm thử thực tế)*.
 
 **4. Khởi động lại máy, tháo SIM hoặc đặt lại cài đặt mạng có làm mất Fix VoLTE Viettel không?**
 **Không.** Công cụ đã cài thẳng vào phân vùng `/vendor/bin/` kèm file khởi chạy `/vendor/etc/init/viettel_volte.rc`. Mỗi lần bật nguồn máy tự kiểm tra và kích hoạt lại nếu cần. Chỉ cần giữ đúng SIM Viettel ở khe SIM 1 và không nâng cấp đè OTA làm mất thư mục `/vendor`.
